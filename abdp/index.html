@@ -19,7 +19,7 @@
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:13px/1.4 PulseRoboto,Roboto,Arial,sans-serif;display:flex;flex-direction:column;overflow:hidden}
 button,input{font:inherit;color:inherit}
-.top{display:flex;align-items:center;gap:12px;padding:10px 16px 0;position:relative}
+.top{display:flex;align-items:center;gap:12px;padding:10px 16px 0}
 .logo{width:28px;height:28px;border-radius:5px;background:var(--brand);display:grid;place-items:center;flex:none}
 .top h1{font-size:18px;font-weight:400;margin:0;white-space:nowrap}
 .stale{background:light-dark(#feefc3,#5a4a12);color:light-dark(#7a4f00,#fde293);border-radius:12px;padding:2px 10px;font-size:12px;white-space:nowrap}
@@ -122,11 +122,11 @@ mark{background:light-dark(#fde293,#6b5a10);color:inherit;border-radius:2px}
 .foot b{color:var(--ink);font-weight:500}
 .ytabs{display:flex;align-items:stretch;padding:0 8px;border-top:1px solid var(--ln);background:var(--hd);position:relative}
 .yrs{display:flex;gap:2px;flex:1;min-width:0;overflow-x:auto}
-.bwrap{flex:none}#thm{margin-left:auto}
+.bwrap{margin-left:auto;position:relative;flex:none}
 .bulb{border:0;background:none;color:var(--mut);padding:6px;border-radius:50%;cursor:pointer;display:flex;align-items:center}
 .bulb:hover{background:var(--chip)}
 .bulb:hover,.bulb[aria-expanded=true]{color:light-dark(#e37400,#fdd663)}
-.bpop{position:absolute;left:16px;top:calc(100% + 6px);z-index:30;background:var(--pop);border:1px solid var(--ln);border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.18);padding:12px 14px;font-size:13px;line-height:1.7;width:max-content;max-width:min(320px,92vw)}
+.bpop{position:absolute;right:0;top:calc(100% + 6px);z-index:30;background:var(--pop);border:1px solid var(--ln);border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.18);padding:12px 14px;font-size:13px;line-height:1.7;width:max-content;max-width:min(320px,92vw)}
 .bpop[hidden]{display:none}
 .bpop b{font-weight:500}.bpop .mut{color:var(--mut)}
 .ytabs button{border:0;background:none;padding:8px 18px;font:inherit;font-size:13px;color:var(--mut);border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap}
@@ -191,16 +191,14 @@ tbody tr.r.cur td.tc{box-shadow:inset 3px 0 0 var(--blue),2px 0 0 var(--ln)}
 }
 @media(prefers-reduced-motion:reduce){.side,.toast{transition:none}}
 </style>
-<script>try{const t=localStorage.getItem('pulse-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
 <div class="top">
   <div class="logo" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16"><rect x="1" y="1" width="14" height="14" rx="1.5" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M1 6h14M1 10.5h14M6 6v9" stroke="#fff" stroke-width="1.6"/></svg></div>
   <h1>AWS Big Data Pulse</h1>
-  <div class="bwrap"><button class="bulb" id="bulb" aria-label="Summary" aria-expanded="false" title="Summary"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7zm2.85 11.1l-.85.6V16h-4v-2.3l-.85-.6A4.99 4.99 0 0 1 7 9c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.63-.8 3.16-2.15 4.1z"/></svg></button><div class="bpop" id="bpop" hidden></div></div>
   <span class="sub" id="sub"></span>
   <span class="stale" id="stale" hidden></span>
-  <button class="bulb" id="thm" aria-label="Theme: device" title="Theme: device"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path id="thmi" fill="currentColor" d=""/></svg></button>
+  <div class="bwrap"><button class="bulb" id="bulb" aria-label="Summary" aria-expanded="false" title="Summary"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7zm2.85 11.1l-.85.6V16h-4v-2.3l-.85-.6A4.99 4.99 0 0 1 7 9c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.63-.8 3.16-2.15 4.1z"/></svg></button><div class="bpop" id="bpop" hidden></div></div>
 </div>
 <nav class="tabs" id="tabs" aria-label="What do you want to do?"></nav>
 <div class="main">
@@ -292,11 +290,6 @@ const CK=y=>'pulse-cache-v2-'+y;
 const sigOf=d=>JSON.stringify(d.m)+':'+JSON.stringify(d.tg||{}).length+':'+JSON.stringify(d.pr||{}).length+':'+d.all.length+':'+d.all.map(x=>x.url||x.u).join().length;
 function renderYears(){const t=$('yrs');
  t.innerHTML=YEARS.map(y=>`<button role="tab" data-y="${y}" aria-selected="${y===S.year}">${y}</button>`).join('')}
-const THI={device:'M12 2a10 10 0 1 0 0 20a10 10 0 0 0 0-20zm0 18V4a8 8 0 0 1 0 16z',light:'M12 7a5 5 0 1 0 0 10a5 5 0 0 0 0-10zM11 1h2v3h-2zM11 20h2v3h-2zM1 11h3v2H1zM20 11h3v2h-3zM4.2 5.6l1.4-1.4 2.1 2.1-1.4 1.4zM16.3 17.7l1.4-1.4 2.1 2.1-1.4 1.4zM4.2 18.4l2.1-2.1 1.4 1.4-2.1 2.1zM16.3 6.3l2.1-2.1 1.4 1.4-2.1 2.1z',dark:'M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.4 5.4 0 0 1-4.4 2.26a5.4 5.4 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z'};
-const THN={device:'device',light:'light',dark:'dark'};
-function setTheme(t){const r=document.documentElement;if(t==='device')delete r.dataset.theme;else r.dataset.theme=t;$('thmi').setAttribute('d',THI[t]);const l='Theme: '+THN[t]+' (tap to change)';$('thm').title=l;$('thm').setAttribute('aria-label',l);try{t==='device'?localStorage.removeItem('pulse-theme'):localStorage.setItem('pulse-theme',t)}catch(e){}}
-setTheme(document.documentElement.dataset.theme||'device');
-$('thm').onclick=()=>{const o=['device','light','dark'];setTheme(o[(o.indexOf(document.documentElement.dataset.theme||'device')+1)%3])};
 $('bulb').onclick=e=>{e.stopPropagation();const p=$('bpop');p.hidden=!p.hidden;$('bulb').setAttribute('aria-expanded',!p.hidden)};
 addEventListener('click',e=>{if(!$('bpop').hidden&&!e.target.closest('#bpop')){$('bpop').hidden=true;$('bulb').setAttribute('aria-expanded','false')}});
 $('yrs').onclick=e=>{const b=e.target.closest('[data-y]');if(b&&b.dataset.y!==S.year)openYear(b.dataset.y)};
@@ -564,7 +557,7 @@ $('wrap').onclick=e=>{if(e.target.closest('.cr')||Date.now()-NOCLICK<300)return;
 $('wrap').addEventListener('scroll',()=>{const w=$('wrap');if(w.scrollTop+w.clientHeight>w.scrollHeight-400&&$('moreRows')){const y=w.scrollTop;LIMIT+=120;renderTable(filtered());w.scrollTop=y}},{passive:true});
 function renderFoot(rows){
  const months=[...new Set(ROWS.map(r=>r.m))].filter(Boolean).sort();
- {const st=$('stale');const c=CHK?Date.parse(CHK.replace(' ','T')+':00+05:30'):NaN;const days=isNaN(c)?0:Math.floor((Date.now()-c)/864e5);st.hidden=!(days>8);if(days>8){st.textContent=`Last check ${days} days ago`;st.title='The scheduled update may have missed runs. It catches up automatically on the next run.'}}
+ {const st=$('stale');const c=CHK?Date.parse(CHK.replace(' ','T')+':00+05:30'):NaN;const days=isNaN(c)?0:Math.floor((Date.now()-c)/864e5);st.hidden=!(days>5);if(days>5){st.textContent=`Last check ${days} days ago`;st.title='The scheduled update may have missed runs. It catches up automatically on the next run.'}}
  $('sub').textContent=ROWS.length?`${ROWS.length} posts · ${months[0]} to ${months[months.length-1]} · ${SRC}`:'no data loaded';
  const by={};rows.forEach(r=>by[r.p]=(by[r.p]||0)+1);
  $('bpop').innerHTML=ROWS.length?`<div><b>${rows.length}</b> shown of ${ROWS.length}${S.year&&YEARS.length?' in '+S.year:''}</div><div>`+ORD.p.filter(p=>by[p]).map(p=>`<span class="pill ${p}">${p}</span> ${by[p]}`).join(' &nbsp;')+`</div><div class="mut">Newest first · click a column header to sort</div><div class="mut">Click a row to open it${matchMedia('(pointer:coarse)').matches?'':' · ← → to move'}</div>`+(UPD||CHK?`<div class="mut">${UPD?'Updated '+esc(UPD):''}${CHK?' · checked '+esc(CHK):''}</div>`:''):'<div class="mut">Load data to start</div>';
