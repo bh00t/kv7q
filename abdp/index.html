@@ -557,7 +557,7 @@ $('wrap').onclick=e=>{if(e.target.closest('.cr')||Date.now()-NOCLICK<300)return;
 $('wrap').addEventListener('scroll',()=>{const w=$('wrap');if(w.scrollTop+w.clientHeight>w.scrollHeight-400&&$('moreRows')){const y=w.scrollTop;LIMIT+=120;renderTable(filtered());w.scrollTop=y}},{passive:true});
 function renderFoot(rows){
  const months=[...new Set(ROWS.map(r=>r.m))].filter(Boolean).sort();
- {const st=$('stale');const c=CHK?Date.parse(CHK.replace(' ','T')+':00+05:30'):NaN;const days=isNaN(c)?0:Math.floor((Date.now()-c)/864e5);st.hidden=!(days>5);if(days>5){st.textContent=`Last check ${days} days ago`;st.title='The scheduled update may have missed runs. It catches up automatically on the next run.'}}
+ {const st=$('stale');const c=CHK?Date.parse(CHK.replace(' ','T')+':00+05:30'):NaN;const days=isNaN(c)?0:Math.floor((Date.now()-c)/864e5);st.hidden=!(days>8);if(days>8){st.textContent=`Last check ${days} days ago`;st.title='The scheduled update may have missed runs. It catches up automatically on the next run.'}}
  $('sub').textContent=ROWS.length?`${ROWS.length} posts · ${months[0]} to ${months[months.length-1]} · ${SRC}`:'no data loaded';
  const by={};rows.forEach(r=>by[r.p]=(by[r.p]||0)+1);
  $('bpop').innerHTML=ROWS.length?`<div><b>${rows.length}</b> shown of ${ROWS.length}${S.year&&YEARS.length?' in '+S.year:''}</div><div>`+ORD.p.filter(p=>by[p]).map(p=>`<span class="pill ${p}">${p}</span> ${by[p]}`).join(' &nbsp;')+`</div><div class="mut">Newest first · click a column header to sort</div><div class="mut">Click a row to open it${matchMedia('(pointer:coarse)').matches?'':' · ← → to move'}</div>`+(UPD||CHK?`<div class="mut">${UPD?'Updated '+esc(UPD):''}${CHK?' · checked '+esc(CHK):''}</div>`:''):'<div class="mut">Load data to start</div>';
